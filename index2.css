@@ -229,6 +229,34 @@ a { color: inherit; }
     margin-bottom: clamp(24px, 4vw, 40px);
 }
 
+/* Experience: dated rows */
+.experience-list { list-style: none; }
+
+.experience-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: 4px 40px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.experience-list li:first-child { border-top: 2px solid var(--ink); }
+
+.experience-list .when {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.experience-list h3 {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    font-weight: 700;
+    font-variation-settings: "wdth" 110;
+}
+
+.experience-list h3 + p { color: var(--ink-2); }
+
 /* Projects: ruled list */
 .project-list { list-style: none; }
 
@@ -342,7 +370,8 @@ a { color: inherit; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; }
-    .project-list li { grid-template-columns: 1fr; gap: 8px; }
+    .project-list li,
+    .experience-list li { grid-template-columns: 1fr; gap: 8px; }
     .skill-groups { grid-template-columns: 1fr; }
 }
 
