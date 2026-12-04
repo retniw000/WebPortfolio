@@ -6,127 +6,175 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zaldy Marcus | Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="index2.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index2.css">
 </head>
 
 <body>
-    <div id="grad">
-        <nav class="left">
-            
-                <a href="http://127.0.0.1:5500/Tutorial">
-                        <bold>Zaldy Marcus</bold>
-                </a>
-         
-            <div class="right">
-                <a href="https://github.com/retniw000" target="_blank" rel="noopener noreferrer" class="nav-github">
-                    <i class="fa-brands fa-github"></i>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://www.linkedin.com/in/zaldy-marcus-bulan-7a4156237/" target="_blank" rel="noopener noreferrer" class="nav-linkedin">
-                    <i class="fa-brands fa-linkedin"></i>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="mailto:zaldymarcus098@gmail.com" target="_blank" rel="noopener noreferrer" class="nav-email">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>Email</span>
-                </a>
-            </div>
+    <header class="site-header">
+        <a href="#top" class="brand">
+            <img src="https://images.steamusercontent.com/ugc/2369525375721868544/57EB346E824FA02A24619BAE43AD25F88454AEFE/?imw=512&&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false" alt="" width="36" height="36">
+            <span>Zaldy Marcus</span>
+        </a>
+        <nav aria-label="Profiles">
+            <a href="https://github.com/retniw000" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+            <a href="https://www.linkedin.com/in/zaldy-marcus-bulan-7a4156237/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+            <a href="mailto:zaldymarcus098@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></a>
         </nav>
+    </header>
 
-        <main>
-            <section id="about">
-                <div class="about-container">
-                    <div class="about-text">
-                        <div class="greeting">
-    <h1 class="typewriter">Hello, I'm Marcus! 👋</h1>
-</div>
-                        <div class="info">
-                            <p>I am a second-year Computer Science student based in the Philippines, driven by the challenge of solving complex problems through code. My core expertise lies in Java development, specifically in building functional GUI applications using Swing. Beyond software, I have a deep fascination with Digital Logic and Electronics, often spending my time designing intricate circuits and simulations.</p>
-                        </div>
-                    </div>
-                    <div class="profileimage">
-                        <img src="https://images.steamusercontent.com/ugc/2369525375721868544/57EB346E824FA02A24619BAE43AD25F88454AEFE/?imw=512&&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false" alt="Profile picture">
-                    </div>
-                </div>
-            </section>
+    <main id="top">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Zaldy<br>Marcus</h1>
+                <p>I am a second-year Computer Science student based in the Philippines, driven by the challenge of solving complex problems through code. My core expertise lies in Java development, specifically in building functional GUI applications using Swing. Beyond software, I have a deep fascination with Digital Logic and Electronics, often spending my time designing intricate circuits and simulations.</p>
+            </div>
 
-            <section id="skills">
-                <h3>Technical Skills</h3>
-                
-                <h4>Programming Languages</h4>
-                <div class="skills-container">
-                    <div class="skill-card">
-                        <i class="fa-brands fa-java"></i>
-                        <h3>Java</h3>
-                        <p>Proficient in OOP and Java Swing GUI development.</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fa-solid fa-code"></i>
-                        <h3>C</h3>
-                        <p>Experience in memory management and data structures.</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fa-brands fa-html5"></i>
-                        <h3>HTML5</h3>
-                        <p>Structuring modern, accessible web content.</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fa-brands fa-css3-alt"></i>
-                        <h3>CSS3</h3>
-                        <p>Styling responsive and interactive layouts.</p>
-                    </div>
-                </div>
+            <figure class="circuit">
+                <svg viewBox="0 0 420 260" role="group" aria-label="Interactive circuit: three switches feeding an OR gate that lights a lamp">
+                    <!-- wires: grey base + live overlay -->
+                    <g class="wires">
+                        <path class="wire" d="M104 60 H150 V100 H197"/>
+                        <path class="wire live" data-in="0" pathLength="1" d="M104 60 H150 V100 H197"/>
+                        <path class="wire" d="M104 130 H200"/>
+                        <path class="wire live" data-in="1" pathLength="1" d="M104 130 H200"/>
+                        <path class="wire" d="M104 200 H150 V160 H197"/>
+                        <path class="wire live" data-in="2" pathLength="1" d="M104 200 H150 V160 H197"/>
+                        <path class="wire" d="M262 130 H332"/>
+                        <path class="wire live out" pathLength="1" d="M262 130 H332"/>
+                    </g>
 
-                <h4>Tools & Digital Logic</h4>
-                <div class="skills-container">
-                    <div class="skill-card">
-                        <i class="fa-solid fa-certificate"></i>
-                        <h3>NC-II CSS</h3>
-                        <p>Computer System Servicing Certification.</p>
-                        <a href="https://drive.google.com/file/d/12Xk8e1YEjTdQBAhmZm2sZ8WgZlvadNGr/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Credential</a>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fa-solid fa-microchip"></i>
-                        <h3>Logisim</h3>
-                        <p>Designing circuits and logic gate simulations.</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fa-brands fa-git-alt"></i>
-                        <h3>Git & GitHub</h3>
-                        <p>Version control and collaborative development.</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fa-solid fa-desktop"></i>
-                        <h3>Hardware</h3>
-                        <p>PC Building and hardware troubleshooting.</p>
-                    </div>
-                </div>
-            </section>
+                    <!-- OR gate -->
+                    <path class="gate" d="M188 80 Q232 80 262 130 Q232 180 188 180 Q210 130 188 80 Z"/>
+                    <text class="gate-label" x="222" y="134">OR</text>
 
-            <section id="projects">
-                <h3>Side Projects</h3>
-                <div class="projects-container">
-                    
-                    <div class="projects-card">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-calculator"></i>
-                        </div>
+                    <!-- switches -->
+                    <g class="switch" data-in="0" role="switch" aria-checked="false" aria-label="Java" tabindex="0" transform="translate(80 60)">
+                        <rect class="track" x="-22" y="-12" width="44" height="24" rx="12"/>
+                        <circle class="knob" cx="-10" cy="0" r="8"/>
+                        <text class="switch-label" x="-32" y="5" text-anchor="end">Java</text>
+                    </g>
+                    <g class="switch" data-in="1" role="switch" aria-checked="false" aria-label="C" tabindex="0" transform="translate(80 130)">
+                        <rect class="track" x="-22" y="-12" width="44" height="24" rx="12"/>
+                        <circle class="knob" cx="-10" cy="0" r="8"/>
+                        <text class="switch-label" x="-32" y="5" text-anchor="end">C</text>
+                    </g>
+                    <g class="switch" data-in="2" role="switch" aria-checked="false" aria-label="Logic" tabindex="0" transform="translate(80 200)">
+                        <rect class="track" x="-22" y="-12" width="44" height="24" rx="12"/>
+                        <circle class="knob" cx="-10" cy="0" r="8"/>
+                        <text class="switch-label" x="-32" y="5" text-anchor="end">Logic</text>
+                    </g>
+
+                    <!-- lamp -->
+                    <g class="lamp">
+                        <circle class="glow" cx="356" cy="130" r="34"/>
+                        <circle class="bulb" cx="356" cy="130" r="22"/>
+                        <path class="filament" d="M346 134 L351 124 L356 134 L361 124 L366 134"/>
+                    </g>
+                </svg>
+                <figcaption>Flip a switch. Any input on lights the lamp.</figcaption>
+            </figure>
+        </section>
+
+        <section class="block" id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Projects</h2>
+            <ul class="project-list">
+                <li>
+                    <div class="project-name">
+                        <h3>ScanIt</h3>
+                        <span class="lang"><i class="fa-solid fa-print" aria-hidden="true"></i> C#</span>
+                    </div>
+                    <p>A portable Windows app that finds printers on your network and scans documents from them as PDF, JPG or PNG, including driverless eSCL/AirScan scanning.</p>
+                    <a href="https://github.com/retniw000/ScanIt" target="_blank" rel="noopener noreferrer">View code <span class="sr-only">for ScanIt</span></a>
+                </li>
+                <li>
+                    <div class="project-name">
+                        <h3>OpenRGB Extra Effects</h3>
+                        <span class="lang"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> C++</span>
+                    </div>
+                    <p>A plugin for OpenRGB that adds 49 lighting effects, like Aurora, Matrix rain and Fireworks, in its own searchable tab.</p>
+                    <a href="https://github.com/retniw000/OpenRGB_ExtraEffects" target="_blank" rel="noopener noreferrer">View code <span class="sr-only">for OpenRGB Extra Effects</span></a>
+                </li>
+                <li>
+                    <div class="project-name">
+                        <h3>PlateWise PH</h3>
+                        <span class="lang"><i class="fa-solid fa-car" aria-hidden="true"></i> React Native</span>
+                    </div>
+                    <p>An Android app that checks a plate against MMDA number coding rules with a DFA parser, with offline plate scanning.</p>
+                    <a href="https://github.com/retniw000/PlateWisePH" target="_blank" rel="noopener noreferrer">View code <span class="sr-only">for PlateWise PH</span></a>
+                </li>
+                <li>
+                    <div class="project-name">
+                        <h3>SproutLog</h3>
+                        <span class="lang"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Expo</span>
+                    </div>
+                    <p>An offline-first app that photographs plant pots, reads each pot's QR tag live, and files the photos into day-by-day folders.</p>
+                    <a href="https://github.com/retniw000/SproutLog" target="_blank" rel="noopener noreferrer">View code <span class="sr-only">for SproutLog</span></a>
+                </li>
+                <li>
+                    <div class="project-name">
+                        <h3>MeDetect</h3>
+                        <span class="lang"><i class="fa-solid fa-pills" aria-hidden="true"></i> Expo + Supabase</span>
+                    </div>
+                    <p>A mobile app for keeping track of pill schedules, with user accounts.</p>
+                    <a href="https://github.com/retniw000/medetect" target="_blank" rel="noopener noreferrer">View code <span class="sr-only">for MeDetect</span></a>
+                </li>
+                <li>
+                    <div class="project-name">
+                        <h3>CLAMPZ Lexical Analyzer</h3>
+                        <span class="lang"><i class="fa-solid fa-code" aria-hidden="true"></i> Java</span>
+                    </div>
+                    <p>A lexical analyzer and mini IDE for the CLAMPZ language that tokenizes source code and outputs a symbol table.</p>
+                    <a href="https://github.com/retniw000/CLAMPZ_lex_analyzer" target="_blank" rel="noopener noreferrer">View code <span class="sr-only">for CLAMPZ Lexical Analyzer</span></a>
+                </li>
+                <li>
+                    <div class="project-name">
                         <h3>Linear Algebra Solver</h3>
-                        <p>A Java Swing application that calculates matrices, determinants, and performs Gaussian elimination.</p>
-                        <a href="#" class="project-btn">View Code <i class="fa-brands fa-github"></i></a>
+                        <span class="lang"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Java Swing</span>
                     </div>
+                    <p>A desktop application that calculates matrices, determinants, and performs Gaussian elimination.</p>
+                    <span class="no-link">Code not published</span>
+                </li>
+            </ul>
+        </section>
 
-                    
-
+        <section class="block" id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <div class="skill-groups">
+                <div>
+                    <h3>Programming languages</h3>
+                    <dl class="skill-list">
+                        <div><dt><i class="fa-brands fa-java" aria-hidden="true"></i> Java</dt><dd>Proficient in OOP and Java Swing GUI development.</dd></div>
+                        <div><dt><i class="fa-solid fa-code" aria-hidden="true"></i> C</dt><dd>Experience in memory management and data structures.</dd></div>
+                        <div><dt><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</dt><dd>Structuring modern, accessible web content.</dd></div>
+                        <div><dt><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3</dt><dd>Styling responsive and interactive layouts.</dd></div>
+                    </dl>
                 </div>
-            </section>
+                <div>
+                    <h3>Tools and digital logic</h3>
+                    <dl class="skill-list">
+                        <div><dt><i class="fa-solid fa-certificate" aria-hidden="true"></i> NC-II CSS</dt><dd>Computer System Servicing Certification.</dd></div>
+                        <div><dt><i class="fa-solid fa-microchip" aria-hidden="true"></i> Logisim</dt><dd>Designing circuits and logic gate simulations.</dd></div>
+                        <div><dt><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git and GitHub</dt><dd>Version control and collaborative development.</dd></div>
+                        <div><dt><i class="fa-solid fa-desktop" aria-hidden="true"></i> Hardware</dt><dd>PC building and hardware troubleshooting.</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
 
-            <section id="contacts">
-                <p style="text-align: center; padding: 20px; opacity: 0.7;">© 2024 Zaldy Marcus. Built with Code.</p>
-            </section>
-        </main>
-    </div> </body>
+        <section class="block contact" id="contacts" aria-labelledby="contact-title">
+            <h2 id="contact-title">Get in touch</h2>
+            <p>The fastest way to reach me is email.</p>
+            <a class="contact-email" href="mailto:zaldymarcus098@gmail.com">zaldymarcus098@gmail.com</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Zaldy Marcus</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
 </html>
