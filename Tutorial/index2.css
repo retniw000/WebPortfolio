@@ -1,303 +1,361 @@
+/* Engineering-paper portfolio. One bold element: the live circuit in the hero. */
 :root {
-    --text-color: #1a1c20;
-    --link-color: #4a76ee;
-    --background-color: #eeeff1;
-    --card-bg: #f9f9f9;
+    --paper: #EEF0EA;
+    --paper-2: #E3E7DE;
+    --ink: #172033;
+    --ink-2: #4C5568;
+    --rule: #C9CEC3;
+    --wire-off: #9AA3AF;
+    --signal: #B86E00;      /* high wires, 3.5:1 on paper */
+    --lamp: #FFB81C;        /* lamp fill only */
+
+    --wide: 125;
+    --measure: 68ch;
+    --gutter: clamp(20px, 5vw, 64px);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-    /* Removed the invalid var(background-image) */
-}
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: "Funnel Display", sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    overflow-x: hidden;
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+a { color: inherit; }
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
-/* GRADIENT WRAPPER */
-#grad {
-    /* Using min-height ensures the gradient covers the whole page even if content is short */
-    min-height: 100vh; 
-    background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* NAVBAR */
-nav {
+/* ---------- Header ---------- */
+.site-header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    padding: 0 5%;
-    align-items: center;
-    height: 80px;
-    width: 100%;
+    gap: 16px;
+    padding: 20px var(--gutter);
+    max-width: 1240px;
+    margin: 0 auto;
 }
 
-nav .left{
-    
-        font-size: 15px;
-    
-}
-
-/* --- TYPEWRITER ANIMATION --- */
-
-.typewriter {
-    display: inline-block;
-    overflow: hidden; /* Ensures the content is not revealed until the animation */
-    border-right: 3px solid #1a1c20; /* The typwriter cursor */
-    white-space: nowrap; /* Keeps the content on a single line */
-    margin: 0; /* Removing auto margin to fit your layout */
-    letter-spacing: 2px; /* Adjusts space between letters */
-    
-    /* Animation Steps: 
-       22 steps = roughly the number of characters in "Hello, I'm Marcus! 👋"
-       3.5s = how long it takes to type
-    */
-    animation: 
-        typing 1.5s steps(22, end),
-        blink-caret .75s step-end infinite;
-}
-
-/* The typing effect */
-@keyframes typing {
-    from { width: 0 }
-    to { width: 100% }
-}
-
-/* The typewriter cursor effect */
-@keyframes blink-caret {
-    from, to { border-color: transparent }
-    50% { border-color: #1a1c20; } /* Matches your text color */
-}
-nav .right {
+.brand {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-variation-settings: "wdth" 112;
 }
 
-nav .right a {
+.brand img {
+    border-radius: 50%;
+    border: 1px solid var(--ink);
+    object-fit: cover;
+}
+
+.site-header nav { display: flex; gap: 4px; }
+
+.site-header nav a {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 16px;
-    padding: 8px 16px;
-    border-radius: 10px;
-    transition: opacity 0.2s;
-    color: #fff; /* Default text color for buttons */
-}
-
-nav .right a:hover {
-    opacity: 0.8;
-}
-
-.nav-email { background-color: #1a1c20; }
-.nav-github { background-color: #26115F; }
-.nav-linkedin { background-color: #0a66c2; }
-
-/* ABOUT SECTION */
-.about-container {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    padding: 80px 5%;
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.about-text {
-    flex: 1;
-    min-width: 300px;
-}
-
-.greeting h1 {
-    font-size: clamp(30px, 5vw, 50px);
-    margin-bottom: 20px;
-}
-
-.info p {
-    font-size: 1.1rem;
-    line-height: 2;
-    color: var(--text-color);
-}
-
-.profileimage {
-    width: 350px;
-    height: 350px;
-    background-color: #ddd;
-    border-radius: 50%;
-    flex-shrink: 0;
-    overflow: hidden; /* Ensures image stays inside circle */
-    border: 5px solid white;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
-.profileimage img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Prevents image stretching */
-}
-
-/* SKILLS SECTION */
-#skills {
-    padding: 60px 5%; /* Changed from 300px to standard padding */
-    text-align: center;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-h3 { font-size: 30px; margin-bottom: 10px;}
-h4 { padding-top: 30px; font-size: 20px; color: #555; }
-
-.skills-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.skill-card {
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 12px;
-    width: 250px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid #ddd;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.skill-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
-.skill-card i {
-    font-size: 3rem;
-    color: #0073b1;
-    margin-bottom: 15px;
-}
-
-.skill-card p {
-    font-size: 0.9rem;
-    color: #555;
-    line-height: 1.5;
-    margin-top: 10px;
-}
-
-.skill-card a {
-    margin-top: 10px;
-    color: #0073b1;
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-
-/* PROJECTS SECTION */
-#projects {
-    padding: 60px 5%;
-    text-align: center;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.projects-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.projects-card {
-    background: white; /* Distinct from skill cards */
-    padding: 30px;
-    border-radius: 15px;
-    width: 300px; /* Slightly wider than skills */
-    border: 1px solid #ddd;
-    text-align: left; /* Projects usually look better left-aligned */
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.projects-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-}
-
-.project-icon {
-    width: 50px;
-    height: 50px;
-    background: #e2ebf0;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-}
-
-.project-icon i {
-    font-size: 1.5rem;
-    color: #1a1c20;
-}
-
-.projects-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-}
-
-.projects-card p {
-    font-size: 0.95rem;
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.project-btn {
-    display: inline-block;
-    padding: 8px 15px;
-    background-color: #1a1c20;
-    color: white !important;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: var(--ink-2);
     border-radius: 6px;
+}
+
+.site-header nav a:hover { color: var(--ink); background: var(--paper-2); }
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(32px, 8vw, 96px) var(--gutter) clamp(48px, 8vw, 112px);
+}
+
+.hero h1 {
+    font-size: clamp(3.25rem, 9vw, 7.5rem);
+    line-height: 0.9;
+    font-weight: 800;
+    font-variation-settings: "wdth" var(--wide);
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+}
+
+.hero-text p {
+    max-width: 56ch;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+    line-height: 1.7;
+}
+
+/* ---------- Circuit ---------- */
+.circuit {
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--paper-2) 1px, transparent 1px),
+        linear-gradient(90deg, var(--paper-2) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px 16px 16px;
+}
+
+.circuit svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.wire {
+    fill: none;
+    stroke: var(--wire-off);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.wire.live {
+    stroke: var(--signal);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 280ms ease-in;
+}
+
+.wire.live.on { stroke-dashoffset: 0; }
+.wire.live.out { transition-delay: 0ms; }
+.wire.live.out.on { transition-delay: 220ms; }
+
+.gate {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.gate-label {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--ink);
+    text-anchor: middle;
+}
+
+.switch { cursor: pointer; outline: none; }
+
+.switch .track {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 2;
+    transition: fill 160ms ease;
+}
+
+.switch .knob {
+    fill: var(--ink);
+    transition: transform 160ms ease;
+}
+
+.switch[aria-checked="true"] .track { fill: var(--lamp); }
+.switch[aria-checked="true"] .knob { transform: translateX(20px); }
+
+.switch:focus-visible .track { stroke-width: 4; }
+
+.switch-label {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+
+.lamp .bulb {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 3;
+    transition: fill 200ms ease;
+}
+
+.lamp .filament {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.lamp .glow {
+    fill: var(--lamp);
+    opacity: 0;
+    transition: opacity 260ms ease;
+}
+
+.lamp.on .bulb { fill: var(--lamp); }
+.lamp.on .glow { opacity: 0.35; }
+.lamp.on .bulb, .lamp.on .glow { transition-delay: 460ms; }
+
+.circuit figcaption {
+    margin-top: 12px;
     font-size: 0.9rem;
-    text-align: center;
-    width: fit-content;
+    color: var(--ink-2);
 }
 
-.project-btn:hover {
-    background-color: #333;
+/* ---------- Sections ---------- */
+.block {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: calc(1240px - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: clamp(48px, 7vw, 88px) 0;
+    border-top: 1px solid var(--rule);
 }
 
-/* MOBILE RESPONSIVENESS */
-@media (max-width: 850px) {
-    .about-container {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding-top: 40px;
-    }
+.block > h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.05;
+    font-weight: 800;
+    font-variation-settings: "wdth" var(--wide);
+    letter-spacing: -0.01em;
+    margin-bottom: clamp(24px, 4vw, 40px);
+}
 
-    .profileimage {
-        width: 250px;
-        height: 250px;
-    }
-    
-    nav .right a span {
-        display: none; /* Hides text on mobile nav, shows only icons */
+/* Projects: ruled list */
+.project-list { list-style: none; }
+
+.project-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) auto;
+    gap: 12px 40px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.project-list li:first-child { border-top: 2px solid var(--ink); }
+
+.project-name h3 {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    font-weight: 700;
+    font-variation-settings: "wdth" 110;
+}
+
+.lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+}
+
+.project-list p {
+    max-width: var(--measure);
+    color: var(--ink-2);
+}
+
+.project-list a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--signal);
+    white-space: nowrap;
+}
+
+.project-list a:hover { text-decoration-color: var(--ink); }
+
+.no-link {
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+}
+
+/* Skills: two definition lists */
+.skill-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(32px, 6vw, 80px);
+}
+
+.skill-groups h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+}
+
+.skill-list > div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.skill-list dt {
+    font-weight: 600;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.skill-list dt i { width: 1.1em; text-align: center; color: var(--ink-2); }
+
+.skill-list dd { color: var(--ink-2); }
+
+/* Contact */
+.contact p { color: var(--ink-2); margin-bottom: 12px; }
+
+.contact-email {
+    display: inline-block;
+    font-size: clamp(1.25rem, 3.6vw, 2.25rem);
+    font-weight: 700;
+    font-variation-settings: "wdth" 110;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--signal);
+    overflow-wrap: anywhere;
+}
+
+.contact-email:hover { text-decoration-color: var(--ink); }
+
+.site-footer {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px var(--gutter) 40px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .project-list li { grid-template-columns: 1fr; gap: 8px; }
+    .skill-groups { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    .site-header nav a span { display: none; }
+    .site-header nav a { padding: 10px; font-size: 1.15rem; }
+    .skill-list > div { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        transition-duration: 0ms !important;
+        transition-delay: 0ms !important;
     }
 }
